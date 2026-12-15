@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avatar Dance Workout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans+Thai:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Avatar Dance Workout</h1>
+    <p id="status" class="status">กำลังโหลดโมเดลตรวจจับท่าทาง…</p>
+  </header>
+
+  <section class="hud" aria-live="polite">
+    <div class="stat big"><span class="label">เวลาที่เหลือ</span><strong id="timerEl">03:00</strong></div>
+    <div class="stat"><span class="label">คะแนน</span><strong id="scoreEl">0</strong></div>
+    <div class="stat"><span class="label">ความแม่น</span><strong id="accEl">0%</strong></div>
+    <div class="stat"><span class="label">คอมโบ (วินาที)</span><strong id="comboEl">0</strong></div>
+    <div class="stat move">
+      <span class="label">การเคลื่อนไหว</span>
+      <div class="bar"><i id="moveBar"></i></div>
+    </div>
+  </section>
+
+  <p id="msg" class="msg">เลือกท่าเต้น แล้วกดเริ่ม</p>
+
+  <main class="stage">
+    <section class="panel">
+      <h2>กล้องของคุณ</h2>
+      <div class="frame cam">
+        <canvas id="camCanvas" width="960" height="540"></canvas>
+        <video id="camVideo" playsinline muted></video>
+      </div>
+      <p class="hint">เส้นสีเขียว = ท่าตรงกับอวาตาร์ · สีแดง = ยังไม่ตรง</p>
+    </section>
+
+    <section class="panel">
+      <h2>อวาตาร์</h2>
+      <div class="frame avatar">
+        <canvas id="avatarCanvas" width="400" height="600"></canvas>
+        <div id="overlay" class="overlay" hidden></div>
+      </div>
+      <div id="clipBox" class="clipbox" hidden>
+        <video id="clipVideo" playsinline loop></video>
+        <span>คลิปต้นแบบ</span>
+      </div>
+    </section>
+  </main>
+
+  <section class="controls">
+    <label>ท่าเต้น
+      <select id="selDance">
+        <option value="warm">Warm-up Groove (ง่าย)</option>
+        <option value="disco">Disco Fever (กลาง)</option>
+        <option value="cardio">Jumping Cardio (หนัก)</option>
+        <option value="clip">คลิปวิดีโอของฉัน</option>
+      </select>
+    </label>
+    <label class="file">อัปโหลดคลิป
+      <input type="file" id="fileClip" accept="video/*" />
+    </label>
+    <label>เวลา
+      <select id="selDuration">
+        <option value="60">1 นาที</option>
+        <option value="180" selected>3 นาที</option>
+        <option value="300">5 นาที</option>
+        <option value="600">10 นาที</option>
+      </select>
+    </label>
+    <label>ความเร็ว
+      <input type="range" id="rngSpeed" min="0.6" max="1.4" step="0.1" value="1" />
+    </label>
+    <label class="check"><input type="checkbox" id="chkBeat" checked /> เสียงจังหวะ</label>
+    <label class="check"><input type="checkbox" id="chkSkel" checked /> โครงกระดูกบนกล้อง</label>
+    <label class="check"><input type="checkbox" id="chkLive" /> ใบหน้าสดจากกล้อง (เรียลไทม์)</label>
+    <div class="buttons faceBtns">
+      <button id="btnFace" class="ghost">ถ่ายหน้าใส่อวตาร</button>
+      <button id="btnFaceClear" class="ghost">ใช้หน้าการ์ตูน</button>
+    </div>
+
+    <div class="buttons">
+      <button id="btnStart" disabled>เริ่ม</button>
+      <button id="btnPause" disabled>หยุดชั่วคราว</button>
+      <button id="btnReset">รีเซ็ต</button>
+      <button id="btnRec" class="ghost">บันทึกคลิป</button>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
